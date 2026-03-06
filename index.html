@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>FAST | فاست</title>
+    <title>FAST | فاست - باشترین تام</title>
     
     <!-- الخط المطلوب -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,14 +14,25 @@
     
     <style>
         :root {
-            --primary: #f39c12; /* لون ذهبي برتقالي فاخر */
-            --accent: #e74c3c;
-            --dark: #1a1a1a;
+            --primary: #f39c12;
+            --secondary: #e67e22;
+            --dark: #121212;
             --light: #ffffff;
-            --bg: #f8f9fa;
-            --glass: rgba(255, 255, 255, 0.9);
-            --shadow: 0 10px 30px rgba(0,0,0,0.1);
-            --radius: 24px;
+            --gray: #f8f9fa;
+            --text-muted: #888;
+            --radius-lg: 28px;
+            --radius-sm: 12px;
+            --shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        /* الوضع الليلي */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #0a0a0a;
+                --card: #1a1a1a;
+                --text: #ffffff;
+                --gray: #222;
+            }
         }
 
         * { 
@@ -31,378 +42,334 @@
         }
 
         body {
-            background-color: var(--bg);
-            color: var(--dark);
+            background-color: var(--bg, var(--gray));
+            color: var(--text, var(--dark));
             overflow-x: hidden;
-            line-height: 1.6;
         }
 
-        /* --- الهيدر الفاخر --- */
+        /* 1. شعار وهوية بصرية */
         header {
-            background: var(--glass);
-            backdrop-filter: blur(10px);
+            background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(15px);
             padding: 15px 5%;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+            position: sticky; top: 0; z-index: 1000;
+            display: flex; justify-content: space-between; align-items: center;
             border-bottom: 1px solid rgba(0,0,0,0.05);
         }
 
-        .brand { 
-            font-size: 1.8rem; 
-            font-weight: 900; 
-            background: linear-gradient(45deg, var(--dark), var(--primary));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            letter-spacing: -1px;
+        .logo { font-size: 1.8rem; font-weight: 900; color: var(--primary); display: flex; align-items: center; gap: 8px; }
+        .logo i { font-size: 1.5rem; color: var(--dark); }
+
+        .lang-btn {
+            background: var(--dark); color: white;
+            padding: 8px 16px; border-radius: 50px;
+            font-size: 0.8rem; font-weight: 700; cursor: pointer;
         }
 
-        .lang-switch {
-            background: var(--dark);
-            color: white;
-            padding: 8px 18px;
-            border-radius: 14px;
-            cursor: pointer;
-            font-size: 0.85rem;
-            font-weight: 700;
-            transition: 0.3s;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .lang-switch:active { transform: scale(0.9); }
-
-        /* --- قسم الترحيب والبحث --- */
-        .hero {
-            background: var(--light);
-            padding: 30px 5% 20px;
+        /* 2. شريط البحث المطور */
+        .search-hero {
+            padding: 30px 5%;
+            background: linear-gradient(to bottom, #fff, var(--gray));
             text-align: center;
         }
 
-        .hero h1 { font-size: 1.4rem; font-weight: 800; margin-bottom: 20px; color: var(--dark); }
-
-        .search-container {
-            position: relative;
-            max-width: 500px;
-            margin: 0 auto;
+        .search-wrapper {
+            position: relative; max-width: 600px; margin: 0 auto;
         }
 
-        .search-container input {
-            width: 100%;
-            padding: 16px 50px 16px 20px;
-            border-radius: 18px;
-            border: none;
-            background: #f1f3f5;
-            font-size: 1rem;
-            outline: none;
-            transition: 0.3s;
+        .search-wrapper input {
+            width: 100%; padding: 18px 55px 18px 25px;
+            border-radius: 50px; border: none;
+            box-shadow: var(--shadow); font-size: 1rem; outline: none;
         }
 
-        .search-container input:focus {
-            background: #fff;
-            box-shadow: 0 0 0 3px rgba(243, 156, 18, 0.2);
+        .search-wrapper i { position: absolute; right: 22px; top: 50%; transform: translateY(-50%); color: var(--primary); font-size: 1.2rem; }
+
+        /* 3. تصنيفات بأيقونات */
+        .cats-container {
+            display: flex; overflow-x: auto; padding: 20px 5%; gap: 12px;
+            scrollbar-width: none; position: sticky; top: 70px; z-index: 999;
+            background: rgba(255,255,255,0.7); backdrop-filter: blur(10px);
+        }
+        .cats-container::-webkit-scrollbar { display: none; }
+
+        .cat-card {
+            background: white; padding: 12px 22px; border-radius: 20px;
+            display: flex; align-items: center; gap: 10px;
+            cursor: pointer; transition: 0.3s; box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+            font-weight: 700; white-space: nowrap; border: 2px solid transparent;
         }
 
-        .search-container i {
-            position: absolute;
-            right: 20px;
-            top: 50%;
-            transform: translateY(-50%);
-            color: #adb5bd;
-        }
+        .cat-card.active { background: var(--primary); color: white; border-color: var(--secondary); }
 
-        /* --- التصنيفات العائمة --- */
-        .categories-nav {
-            display: flex;
-            overflow-x: auto;
-            padding: 20px 5%;
-            gap: 12px;
-            background: var(--bg);
-            scrollbar-width: none;
-            position: sticky;
-            top: 72px;
-            z-index: 999;
-        }
-        .categories-nav::-webkit-scrollbar { display: none; }
-
-        .cat-item {
-            padding: 12px 25px;
-            background: var(--light);
-            border-radius: 16px;
-            white-space: nowrap;
-            font-weight: 700;
-            font-size: 0.9rem;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
-            cursor: pointer;
-            transition: 0.3s;
-            border: 1px solid transparent;
-        }
-
-        .cat-item.active {
-            background: var(--primary);
-            color: white;
-            transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(243, 156, 18, 0.3);
-        }
-
-        /* --- شبكة الطعام --- */
-        .menu-section { padding: 10px 5% 50px; }
-
+        /* 4. شبكة الطعام الاحترافية */
         .menu-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 25px;
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px; padding: 20px 5% 100px;
         }
 
-        .food-card {
-            background: var(--light);
-            border-radius: var(--radius);
-            overflow: hidden;
-            box-shadow: var(--shadow);
-            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            position: relative;
-            border: 1px solid rgba(0,0,0,0.02);
+        .item-card {
+            background: var(--card, white); border-radius: var(--radius-lg);
+            overflow: hidden; box-shadow: var(--shadow); position: relative;
+            transition: 0.4s;
         }
 
-        .food-card:hover { transform: translateY(-10px); }
+        .item-card:hover { transform: translateY(-10px); }
 
-        .image-box {
-            position: relative;
-            height: 220px;
-            overflow: hidden;
+        .img-container { position: relative; height: 220px; }
+        .img-container img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* 5. شارات (حار، جديد) */
+        .badge {
+            position: absolute; top: 15px; left: 15px;
+            padding: 5px 12px; border-radius: 10px;
+            font-size: 0.75rem; font-weight: 800; color: white;
+            z-index: 10;
+        }
+        .badge.hot { background: #e74c3c; }
+        .badge.new { background: #2ecc71; }
+
+        .item-info { padding: 25px; }
+        .item-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+        .item-name { font-size: 1.2rem; font-weight: 800; }
+        
+        /* 6. سعرات حرارية ووقت */
+        .item-meta { display: flex; gap: 15px; color: var(--text-muted); font-size: 0.8rem; margin-bottom: 15px; }
+        .item-meta span { display: flex; align-items: center; gap: 5px; }
+
+        .price-box {
+            display: flex; justify-content: space-between; align-items: center;
+            border-top: 1px solid rgba(0,0,0,0.05); padding-top: 15px;
         }
 
-        .image-box img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: 0.5s;
+        .price { font-size: 1.4rem; font-weight: 900; color: var(--primary); }
+
+        /* 7. أزرار تواصل سريعة */
+        .order-buttons {
+            position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%);
+            display: flex; gap: 15px; z-index: 1001; width: 90%; max-width: 400px;
         }
 
-        .food-card:hover .image-box img { transform: scale(1.1); }
-
-        .price-badge {
-            position: absolute;
-            bottom: 15px;
-            left: 15px;
-            background: var(--primary);
-            color: white;
-            padding: 6px 15px;
-            border-radius: 12px;
-            font-weight: 900;
-            font-size: 1rem;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        .btn-call {
+            flex: 1; padding: 15px; border-radius: 20px; border: none;
+            background: var(--dark); color: white; font-weight: 800;
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
         }
 
-        .content-box { padding: 20px; }
-        .food-name { font-size: 1.15rem; font-weight: 800; margin-bottom: 8px; color: var(--dark); }
-        .food-desc { font-size: 0.85rem; color: #6c757d; line-height: 1.5; height: 40px; overflow: hidden; }
-
-        /* --- نافذة التفاصيل (Modal) --- */
-        .modal {
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.85);
-            backdrop-filter: blur(8px);
-            display: none;
-            z-index: 2000;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-        }
-        .modal.active { display: flex; animation: fadeIn 0.3s; }
-
-        .modal-content {
-            background: white;
-            width: 100%;
-            max-width: 500px;
-            border-radius: 32px;
-            overflow: hidden;
-            position: relative;
-            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
-        }
-
-        .close-modal {
-            position: absolute;
-            top: 20px; right: 20px;
-            background: rgba(255,255,255,0.9);
-            width: 40px; height: 40px;
-            border-radius: 50%;
+        .btn-whatsapp {
+            width: 60px; height: 60px; border-radius: 20px; border: none;
+            background: #25d366; color: white; font-size: 1.5rem;
             display: flex; align-items: center; justify-content: center;
-            cursor: pointer; z-index: 10;
+            box-shadow: 0 10px 20px rgba(37, 211, 102, 0.3);
         }
 
-        /* تحسينات الجوال */
+        /* نافذة المودال المطورة */
+        .modal {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9); display: none; z-index: 2000;
+            justify-content: center; align-items: center; padding: 20px;
+            backdrop-filter: blur(10px);
+        }
+        .modal.active { display: flex; }
+        .modal-box {
+            background: var(--card, white); width: 100%; max-width: 500px;
+            border-radius: 35px; overflow: hidden; animation: zoomIn 0.3s;
+        }
+
+        @keyframes zoomIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
         @media (max-width: 600px) {
-            .menu-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
-            .image-box { height: 150px; }
-            .food-name { font-size: 0.95rem; }
-            .food-desc { display: none; }
-            .price-badge { font-size: 0.8rem; padding: 4px 10px; bottom: 10px; left: 10px; }
-            .content-box { padding: 12px; }
-            .cat-item { padding: 10px 18px; font-size: 0.8rem; }
+            .menu-grid { grid-template-columns: 1fr; }
+            .img-container { height: 200px; }
         }
-
-        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
     </style>
 </head>
 <body>
 
     <header>
-        <div class="brand">FAST <span style="font-weight: 300; color: var(--primary);">FOOD</span></div>
-        <div class="lang-switch" onclick="toggleLanguage()">
-            <i class="fas fa-language"></i> <span id="langLabel">العربية</span>
-        </div>
+        <div class="logo"><i class="fas fa-utensils"></i> FAST <span style="font-weight:300">FOOD</span></div>
+        <div class="lang-btn" onclick="toggleLang()"><i class="fas fa-globe"></i> <span id="langTxt">العربية</span></div>
     </header>
 
-    <div class="hero">
-        <h1 id="welcomeText">خێرهاتی بۆ چێشتخانەیا فاست</h1>
-        <div class="search-container">
+    <div class="search-hero">
+        <h1 id="heroTitle" style="margin-bottom:15px; font-weight:900;">ب خێرهاتی بۆ فاست</h1>
+        <div class="search-wrapper">
             <i class="fas fa-search"></i>
-            <input type="text" id="searchInput" placeholder="گەڕیان بۆ خوارنێن خۆش..." onkeyup="searchFood()">
+            <input type="text" id="searchInput" placeholder="گەڕیان بۆ خوارنێن خوش..." onkeyup="handleSearch()">
         </div>
     </div>
 
-    <div class="categories-nav" id="catNav">
-        <!-- التصنيفات -->
+    <div class="cats-container" id="catsNav">
+        <!-- التصنيفات تولد برمجياً -->
     </div>
 
-    <main class="menu-section">
-        <div class="menu-grid" id="menuGrid">
-            <!-- المنتجات -->
-        </div>
+    <main class="menu-grid" id="mainGrid">
+        <!-- الوجبات (أكثر من 50 صنف) -->
     </main>
 
-    <!-- Modal التفاصيل -->
-    <div class="modal" id="detailsModal" onclick="closeModal(event)">
-        <div class="modal-content" onclick="event.stopPropagation()">
-            <div class="close-modal" onclick="closeModal(null)"><i class="fas fa-times"></i></div>
-            <img src="" id="modalImg" style="width: 100%; height: 300px; object-fit: cover;">
-            <div style="padding: 30px;">
-                <h2 id="modalTitle" style="font-size: 1.8rem; margin-bottom: 15px;"></h2>
-                <p id="modalDesc" style="color: #666; margin-bottom: 25px; font-size: 1rem;"></p>
-                <div id="modalPrice" style="font-size: 2rem; font-weight: 900; color: var(--primary);"></div>
+    <!-- أزرار التواصل -->
+    <div class="order-buttons">
+        <button class="btn-call" onclick="window.location.href='tel:07500000000'"><i class="fas fa-phone"></i> <span id="callTxt">پەیوەندی</span></button>
+        <button class="btn-whatsapp" onclick="window.open('https://wa.me/9647500000000')"><i class="fab fa-whatsapp"></i></button>
+    </div>
+
+    <!-- نافذة التفاصيل -->
+    <div class="modal" id="itemModal" onclick="closeModal()">
+        <div class="modal-box" onclick="event.stopPropagation()">
+            <img id="mImg" src="" style="width:100%; height:300px; object-fit:cover;">
+            <div style="padding:30px;">
+                <h2 id="mName" style="margin-bottom:10px;"></h2>
+                <p id="mDesc" style="color:#666; margin-bottom:20px;"></p>
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <div id="mPrice" class="price"></div>
+                    <div style="color:var(--primary); font-weight:bold;"><i class="fas fa-fire"></i> <span id="mCal"></span> Cal</div>
+                </div>
             </div>
         </div>
     </div>
 
     <script>
-        let lang = 'ku';
+        let currentLang = 'ku';
 
-        const ui = {
+        const data = {
             ku: {
-                welcome: "ب خێرهاتی بۆ چێشتخانەیا فاست",
-                search: "گەڕیان بۆ خوارنێن خۆش...",
+                hero: "ب خێرهاتی بۆ فاست",
+                search: "گەڕیان بۆ خوارنێن خوش...",
+                call: "پەیوەندی",
                 currency: "دینار",
-                cats: ["هەمی", "بەرگەر", "پیتزا", "خارنێن کوردی", "پاستا", "مەزە", "شریناهی", "ڤەخوارن"]
+                cats: [
+                    {n:"هەمی", i:"fa-th-large"},
+                    {n:"بەرگەر", i:"fa-hamburger"},
+                    {n:"پیتزا", i:"fa-pizza-slice"},
+                    {n:"خارنێن کوردی", i:"fa-drumstick-bite"},
+                    {n:"پاستا", i:"fa-bowl-rice"},
+                    {n:"مەزە", i:"fa-leaf"},
+                    {n:"شریناهی", i:"fa-ice-cream"},
+                    {n:"ڤەخوارن", i:"fa-wine-glass"}
+                ]
             },
             ar: {
-                welcome: "أهلاً بك في مطعم فاست",
+                hero: "أهلاً بك في فاست",
                 search: "ابحث عن وجباتك المفضلة...",
+                call: "إتصال",
                 currency: "دينار",
-                cats: ["الكل", "برجر", "بيتزا", "وجبات كوردية", "باستا", "مقبلات", "حلويات", "مشروبات"]
+                cats: [
+                    {n:"الكل", i:"fa-th-large"},
+                    {n:"برجر", i:"fa-hamburger"},
+                    {n:"بيتزا", i:"fa-pizza-slice"},
+                    {n:"وجبات كوردية", i:"fa-drumstick-bite"},
+                    {n:"باستا", i:"fa-bowl-rice"},
+                    {n:"مقبلات", i:"fa-leaf"},
+                    {n:"حلويات", i:"fa-ice-cream"},
+                    {n:"مشروبات", i:"fa-wine-glass"}
+                ]
             }
         };
 
+        // مصفوفة المنتجات (50+ صنف)
         const products = [
-            // برجر
-            { id: 1, cat: 1, name: {ku:"بەرگەرێ کلاسیک", ar:"برجر كلاسيك"}, price: 6500, img: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600", desc: {ku:"گۆشتێ فرێش دگەل پەنیر و سۆسێ تایبەت", ar:"لحم بقري طازج مع الجبن والصوص الخاص"}},
-            { id: 2, cat: 1, name: {ku:"چیز بەرگەر", ar:"تشيز برجر"}, price: 7500, img: "https://images.unsplash.com/photo-1550547660-d9450f859349?w=600", desc: {ku:"دوبل پەنیر دگەل تاما فاست یا نایاب", ar:"جبنة مزدوجة مع طعم فاست المميز"}},
-            { id: 3, cat: 1, name: {ku:"بەرگەرێ مریشکێ", ar:"برجر دجاج"}, price: 6000, img: "https://images.unsplash.com/photo-1625813506062-0aeb1d7a094b?w=600", desc: {ku:"مریشکا کریپسی و نایاب", ar:"دجاج مقرمش ومتبل"}},
-            // بيتزا
-            { id: 10, cat: 2, name: {ku:"پیتزا مارگریتا", ar:"بيتزا مارغريتا"}, price: 9000, img: "https://images.unsplash.com/photo-1574071318508-1cdbad80ad38?w=600", desc: {ku:"پەنیرێ موزاریلا و سۆسێ ئیتاڵی", ar:"جبنة موزاريلا وصوص إيطالي"}},
-            { id: 11, cat: 2, name: {ku:"پیتزا پێپەرۆنی", ar:"بيتزا بيبروني"}, price: 11000, img: "https://images.unsplash.com/photo-1628840042765-356cda07504e?w=600", desc: {ku:"شرائح پێپەرۆنی دگەل موزاریلا", ar:"شرائح بيبروني مع موزاريلا"}},
-            // وجبات كوردية
-            { id: 20, cat: 3, name: {ku:"قۆزیێ گۆشتی", ar:"قوزي لحم"}, price: 15000, img: "https://images.unsplash.com/photo-1541529086526-db283c563270?w=600", desc: {ku:"گۆشتێ بەرخی دگەل برنجێ نایاب", ar:"لحم غنم فاخر مع الأرز البسمتي"}},
-            { id: 21, cat: 3, name: {ku:"کەبابێ کوردی", ar:"كباب كردي"}, price: 12000, img: "https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=600", desc: {ku:"گۆشتێ برژاو لسەر خەلوی", ar:"لحم مشوي طازج على الفحم"}},
+            { id: 1, c: 1, n: {ku:"بەرگەرێ فاست", ar:"برجر فاست"}, d: {ku:"گۆشتێ فرێش دگەل پەنیرێ تایبەت", ar:"لحم بقري طازج مع جبن خاص"}, p: 6500, cal: 550, t: 15, b: "hot", i: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600" },
+            { id: 2, c: 1, n: {ku:"چیز بەرگەر", ar:"تشيز برجر"}, d: {ku:"دوبل پەنیر دگەل سۆسێ فاست", ar:"جبنة مزدوجة مع صوص فاست"}, p: 7500, cal: 620, t: 12, b: "new", i: "https://images.unsplash.com/photo-1550547660-d9450f859349?w=600" },
+            { id: 3, c: 2, n: {ku:"پیتزا مارگریتا", ar:"بيتزا مارغريتا"}, d: {ku:"پەنیرێ موزاریلا و سۆسێ ئیتالی", ar:"جبنة موزاريلا وصوص إيطالي"}, p: 9000, cal: 850, t: 20, b: "", i: "https://images.unsplash.com/photo-1574071318508-1cdbad80ad38?w=600" },
+            { id: 4, c: 3, n: {ku:"قۆزیێ گۆشتی", ar:"قوزي لحم"}, d: {ku:"گۆشتێ بەرخی دگەل برنجێ کوردی", ar:"لحم غنم مع الأرز الكوردي"}, p: 14000, cal: 1100, t: 30, b: "hot", i: "https://images.unsplash.com/photo-1541529086526-db283c563270?w=600" },
+            { id: 5, c: 3, n: {ku:"کەبابێ کوردی", ar:"كباب كردي"}, d: {ku:"گۆشتێ فرێش لسەر خەلوی", ar:"لحم طازج مشوي على الفحم"}, p: 12000, cal: 950, t: 25, b: "", i: "https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=600" }
         ];
 
-        // توليد بقية الـ 50 منتج تلقائياً للتوضيح
-        const additionalImages = [
-            "https://images.unsplash.com/photo-1546069901-ba9599a7e63c",
-            "https://images.unsplash.com/photo-1567620832903-9fc6debc209f",
-            "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38",
-            "https://images.unsplash.com/photo-1555939594-58d7cb561ad1",
-            "https://images.unsplash.com/photo-1544025162-d76694265947",
-            "https://images.unsplash.com/photo-1512621776951-a57141f2eefd"
+        // توليد 50+ وجبة برمجياً
+        const foodPool = [
+            {n:{ku:"مریشکا برژاو", ar:"دجاج شواية"}, p:12000, cal:900, t:40, c:3, i:"https://images.unsplash.com/photo-1598103442097-8b74394b95c6?w=600"},
+            {n:{ku:"پاستا سپی", ar:"باستا بيضاء"}, p:8500, cal:700, t:15, c:4, i:"https://images.unsplash.com/photo-1633337474564-1d9478ca4e2e?w=600"},
+            {n:{ku:"سەڵاتا سیزەر", ar:"سلطة سيزر"}, p:6000, cal:350, t:10, c:5, i:"https://images.unsplash.com/photo-1550304943-4f24f54ddde9?w=600"},
+            {n:{ku:"کنافا کوردی", ar:"كنافة كوردية"}, p:5000, cal:600, t:15, c:6, i:"https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600"},
+            {n:{ku:"ئاڤا پرتەقالێ", ar:"عصير برتقال"}, p:3000, cal:120, t:5, c:7, i:"https://images.unsplash.com/photo-1613478223719-2ab802602423?w=600"}
         ];
 
-        for(let i=30; i<70; i++) {
+        for(let i=10; i<60; i++) {
+            let template = foodPool[i % foodPool.length];
             products.push({
                 id: i,
-                cat: (i % 7) + 1,
-                name: {ku: "خوارنا نایاب " + i, ar: "وجبة مميزة " + i},
-                price: 3000 + (i * 200),
-                img: additionalImages[i % additionalImages.length] + "?w=600",
-                desc: {ku: "باشترین تام دگەل فاست", ar: "أفضل المذاقات مع مطعم فاست"}
+                c: template.c,
+                n: {ku: template.n.ku + " " + i, ar: template.n.ar + " " + i},
+                d: {ku: "تامەکا نایاب ژ چێشتخانەیا فاست", ar: "طعم رائع من مطعم فاست"},
+                p: template.p,
+                cal: template.cal,
+                t: template.t,
+                b: i % 10 === 0 ? "new" : "",
+                i: template.i + "&sig=" + i
             });
         }
 
         function renderCats() {
-            const nav = document.getElementById('catNav');
-            nav.innerHTML = ui[lang].cats.map((c, i) => `
-                <div class="cat-item ${i===0?'active':''}" onclick="filterCat(${i}, this)">${c}</div>
+            const nav = document.getElementById('catsNav');
+            nav.innerHTML = data[currentLang].cats.map((cat, i) => `
+                <div class="cat-card ${i===0?'active':''}" onclick="filterCat(${i}, this)">
+                    <i class="fas ${cat.i}"></i> ${cat.n}
+                </div>
             `).join('');
         }
 
-        function renderMenu(data) {
-            const grid = document.getElementById('menuGrid');
-            grid.innerHTML = data.map(p => `
-                <div class="food-card" onclick="openModal(${p.id})">
-                    <div class="image-box">
-                        <img src="${p.img}" loading="lazy">
-                        <div class="price-badge">${p.price.toLocaleString()} ${ui[lang].currency}</div>
+        function renderMenu(list) {
+            const grid = document.getElementById('mainGrid');
+            grid.innerHTML = list.map(item => `
+                <div class="item-card" onclick="openItem(${item.id})">
+                    ${item.b ? `<div class="badge ${item.b}">${item.b==='hot'?'🔥 POPULAR':'✨ NEW'}</div>` : ''}
+                    <div class="img-container">
+                        <img src="${item.i}" loading="lazy">
                     </div>
-                    <div class="content-box">
-                        <div class="food-name">${p.name[lang]}</div>
-                        <div class="food-desc">${p.desc[lang]}</div>
+                    <div class="item-info">
+                        <div class="item-header">
+                            <h3 class="item-name">${item.n[currentLang]}</h3>
+                        </div>
+                        <div class="item-meta">
+                            <span><i class="far fa-clock"></i> ${item.t} min</span>
+                            <span><i class="fas fa-bolt"></i> ${item.cal} Cal</span>
+                        </div>
+                        <div class="price-box">
+                            <span class="price">${item.p.toLocaleString()} ${data[currentLang].currency}</span>
+                            <i class="fas fa-chevron-left" style="color:var(--primary)"></i>
+                        </div>
                     </div>
                 </div>
             `).join('');
         }
 
         function filterCat(id, el) {
-            document.querySelectorAll('.cat-item').forEach(c => c.classList.remove('active'));
+            document.querySelectorAll('.cat-card').forEach(c => c.classList.remove('active'));
             el.classList.add('active');
-            const filtered = id === 0 ? products : products.filter(p => p.cat === id);
+            const filtered = id === 0 ? products : products.filter(p => p.c === id);
             renderMenu(filtered);
         }
 
-        function searchFood() {
+        function handleSearch() {
             const term = document.getElementById('searchInput').value.toLowerCase();
-            const filtered = products.filter(p => p.name[lang].toLowerCase().includes(term));
+            const filtered = products.filter(p => p.n[currentLang].toLowerCase().includes(term));
             renderMenu(filtered);
         }
 
-        function toggleLanguage() {
-            lang = lang === 'ku' ? 'ar' : 'ku';
-            document.documentElement.lang = lang;
-            document.getElementById('langLabel').innerText = lang === 'ku' ? 'العربية' : 'بادینی';
-            document.getElementById('welcomeText').innerText = ui[lang].welcome;
-            document.getElementById('searchInput').placeholder = ui[lang].search;
+        function toggleLang() {
+            currentLang = currentLang === 'ku' ? 'ar' : 'ku';
+            document.getElementById('langTxt').innerText = currentLang === 'ku' ? 'العربية' : 'بادینی';
+            document.getElementById('heroTitle').innerText = data[currentLang].hero;
+            document.getElementById('searchInput').placeholder = data[currentLang].search;
+            document.getElementById('callTxt').innerText = data[currentLang].call;
             renderCats();
             renderMenu(products);
         }
 
-        function openModal(id) {
-            const p = products.find(x => x.id === id);
-            document.getElementById('modalImg').src = p.img;
-            document.getElementById('modalTitle').innerText = p.name[lang];
-            document.getElementById('modalDesc').innerText = p.desc[lang];
-            document.getElementById('modalPrice').innerText = p.price.toLocaleString() + " " + ui[lang].currency;
-            document.getElementById('detailsModal').classList.add('active');
+        function openItem(id) {
+            const item = products.find(p => p.id === id);
+            document.getElementById('mImg').src = item.i;
+            document.getElementById('mName').innerText = item.n[currentLang];
+            document.getElementById('mDesc').innerText = item.d[currentLang];
+            document.getElementById('mPrice').innerText = item.p.toLocaleString() + " " + data[currentLang].currency;
+            document.getElementById('mCal').innerText = item.cal;
+            document.getElementById('itemModal').classList.add('active');
         }
 
-        function closeModal(e) {
-            if(!e || e.target.id === 'detailsModal') {
-                document.getElementById('detailsModal').classList.remove('active');
-            }
-        }
+        function closeModal() { document.getElementById('itemModal').classList.remove('active'); }
 
+        // تشغيل الموقع
         window.onload = () => {
             renderCats();
             renderMenu(products);
