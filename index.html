@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>FAST | فاست</title>
+    
+    <!-- الخط المطلوب -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@100..900&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #f39c12; /* لون ذهبي برتقالي فاخر */
+            --accent: #e74c3c;
+            --dark: #1a1a1a;
+            --light: #ffffff;
+            --bg: #f8f9fa;
+            --glass: rgba(255, 255, 255, 0.9);
+            --shadow: 0 10px 30px rgba(0,0,0,0.1);
+            --radius: 24px;
+        }
+
+        * { 
+            margin: 0; padding: 0; box-sizing: border-box; 
+            font-family: 'Noto Kufi Arabic', sans-serif;
+            -webkit-tap-highlight-color: transparent; 
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--dark);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* --- الهيدر الفاخر --- */
+        header {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            padding: 15px 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .brand { 
+            font-size: 1.8rem; 
+            font-weight: 900; 
+            background: linear-gradient(45deg, var(--dark), var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -1px;
+        }
+
+        .lang-switch {
+            background: var(--dark);
+            color: white;
+            padding: 8px 18px;
+            border-radius: 14px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 700;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .lang-switch:active { transform: scale(0.9); }
+
+        /* --- قسم الترحيب والبحث --- */
+        .hero {
+            background: var(--light);
+            padding: 30px 5% 20px;
+            text-align: center;
+        }
+
+        .hero h1 { font-size: 1.4rem; font-weight: 800; margin-bottom: 20px; color: var(--dark); }
+
+        .search-container {
+            position: relative;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .search-container input {
+            width: 100%;
+            padding: 16px 50px 16px 20px;
+            border-radius: 18px;
+            border: none;
+            background: #f1f3f5;
+            font-size: 1rem;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .search-container input:focus {
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba(243, 156, 18, 0.2);
+        }
+
+        .search-container i {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #adb5bd;
+        }
+
+        /* --- التصنيفات العائمة --- */
+        .categories-nav {
+            display: flex;
+            overflow-x: auto;
+            padding: 20px 5%;
+            gap: 12px;
+            background: var(--bg);
+            scrollbar-width: none;
+            position: sticky;
+            top: 72px;
+            z-index: 999;
+        }
+        .categories-nav::-webkit-scrollbar { display: none; }
+
+        .cat-item {
+            padding: 12px 25px;
+            background: var(--light);
+            border-radius: 16px;
+            white-space: nowrap;
+            font-weight: 700;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+            cursor: pointer;
+            transition: 0.3s;
+            border: 1px solid transparent;
+        }
+
+        .cat-item.active {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(243, 156, 18, 0.3);
+        }
+
+        /* --- شبكة الطعام --- */
+        .menu-section { padding: 10px 5% 50px; }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .food-card {
+            background: var(--light);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            border: 1px solid rgba(0,0,0,0.02);
+        }
+
+        .food-card:hover { transform: translateY(-10px); }
+
+        .image-box {
+            position: relative;
+            height: 220px;
+            overflow: hidden;
+        }
+
+        .image-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+
+        .food-card:hover .image-box img { transform: scale(1.1); }
+
+        .price-badge {
+            position: absolute;
+            bottom: 15px;
+            left: 15px;
+            background: var(--primary);
+            color: white;
+            padding: 6px 15px;
+            border-radius: 12px;
+            font-weight: 900;
+            font-size: 1rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .content-box { padding: 20px; }
+        .food-name { font-size: 1.15rem; font-weight: 800; margin-bottom: 8px; color: var(--dark); }
+        .food-desc { font-size: 0.85rem; color: #6c757d; line-height: 1.5; height: 40px; overflow: hidden; }
+
+        /* --- نافذة التفاصيل (Modal) --- */
+        .modal {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(8px);
+            display: none;
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .modal.active { display: flex; animation: fadeIn 0.3s; }
+
+        .modal-content {
+            background: white;
+            width: 100%;
+            max-width: 500px;
+            border-radius: 32px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px; right: 20px;
+            background: rgba(255,255,255,0.9);
+            width: 40px; height: 40px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; z-index: 10;
+        }
+
+        /* تحسينات الجوال */
+        @media (max-width: 600px) {
+            .menu-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+            .image-box { height: 150px; }
+            .food-name { font-size: 0.95rem; }
+            .food-desc { display: none; }
+            .price-badge { font-size: 0.8rem; padding: 4px 10px; bottom: 10px; left: 10px; }
+            .content-box { padding: 12px; }
+            .cat-item { padding: 10px 18px; font-size: 0.8rem; }
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="brand">FAST <span style="font-weight: 300; color: var(--primary);">FOOD</span></div>
+        <div class="lang-switch" onclick="toggleLanguage()">
+            <i class="fas fa-language"></i> <span id="langLabel">العربية</span>
+        </div>
+    </header>
+
+    <div class="hero">
+        <h1 id="welcomeText">خێرهاتی بۆ چێشتخانەیا فاست</h1>
+        <div class="search-container">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchInput" placeholder="گەڕیان بۆ خوارنێن خۆش..." onkeyup="searchFood()">
+        </div>
+    </div>
+
+    <div class="categories-nav" id="catNav">
+        <!-- التصنيفات -->
+    </div>
+
+    <main class="menu-section">
+        <div class="menu-grid" id="menuGrid">
+            <!-- المنتجات -->
+        </div>
+    </main>
+
+    <!-- Modal التفاصيل -->
+    <div class="modal" id="detailsModal" onclick="closeModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div class="close-modal" onclick="closeModal(null)"><i class="fas fa-times"></i></div>
+            <img src="" id="modalImg" style="width: 100%; height: 300px; object-fit: cover;">
+            <div style="padding: 30px;">
+                <h2 id="modalTitle" style="font-size: 1.8rem; margin-bottom: 15px;"></h2>
+                <p id="modalDesc" style="color: #666; margin-bottom: 25px; font-size: 1rem;"></p>
+                <div id="modalPrice" style="font-size: 2rem; font-weight: 900; color: var(--primary);"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let lang = 'ku';
+
+        const ui = {
+            ku: {
+                welcome: "ب خێرهاتی بۆ چێشتخانەیا فاست",
+                search: "گەڕیان بۆ خوارنێن خۆش...",
+                currency: "دینار",
+                cats: ["هەمی", "بەرگەر", "پیتزا", "خارنێن کوردی", "پاستا", "مەزە", "شریناهی", "ڤەخوارن"]
+            },
+            ar: {
+                welcome: "أهلاً بك في مطعم فاست",
+                search: "ابحث عن وجباتك المفضلة...",
+                currency: "دينار",
+                cats: ["الكل", "برجر", "بيتزا", "وجبات كوردية", "باستا", "مقبلات", "حلويات", "مشروبات"]
+            }
+        };
+
+        const products = [
+            // برجر
+            { id: 1, cat: 1, name: {ku:"بەرگەرێ کلاسیک", ar:"برجر كلاسيك"}, price: 6500, img: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600", desc: {ku:"گۆشتێ فرێش دگەل پەنیر و سۆسێ تایبەت", ar:"لحم بقري طازج مع الجبن والصوص الخاص"}},
+            { id: 2, cat: 1, name: {ku:"چیز بەرگەر", ar:"تشيز برجر"}, price: 7500, img: "https://images.unsplash.com/photo-1550547660-d9450f859349?w=600", desc: {ku:"دوبل پەنیر دگەل تاما فاست یا نایاب", ar:"جبنة مزدوجة مع طعم فاست المميز"}},
+            { id: 3, cat: 1, name: {ku:"بەرگەرێ مریشکێ", ar:"برجر دجاج"}, price: 6000, img: "https://images.unsplash.com/photo-1625813506062-0aeb1d7a094b?w=600", desc: {ku:"مریشکا کریپسی و نایاب", ar:"دجاج مقرمش ومتبل"}},
+            // بيتزا
+            { id: 10, cat: 2, name: {ku:"پیتزا مارگریتا", ar:"بيتزا مارغريتا"}, price: 9000, img: "https://images.unsplash.com/photo-1574071318508-1cdbad80ad38?w=600", desc: {ku:"پەنیرێ موزاریلا و سۆسێ ئیتاڵی", ar:"جبنة موزاريلا وصوص إيطالي"}},
+            { id: 11, cat: 2, name: {ku:"پیتزا پێپەرۆنی", ar:"بيتزا بيبروني"}, price: 11000, img: "https://images.unsplash.com/photo-1628840042765-356cda07504e?w=600", desc: {ku:"شرائح پێپەرۆنی دگەل موزاریلا", ar:"شرائح بيبروني مع موزاريلا"}},
+            // وجبات كوردية
+            { id: 20, cat: 3, name: {ku:"قۆزیێ گۆشتی", ar:"قوزي لحم"}, price: 15000, img: "https://images.unsplash.com/photo-1541529086526-db283c563270?w=600", desc: {ku:"گۆشتێ بەرخی دگەل برنجێ نایاب", ar:"لحم غنم فاخر مع الأرز البسمتي"}},
+            { id: 21, cat: 3, name: {ku:"کەبابێ کوردی", ar:"كباب كردي"}, price: 12000, img: "https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=600", desc: {ku:"گۆشتێ برژاو لسەر خەلوی", ar:"لحم مشوي طازج على الفحم"}},
+        ];
+
+        // توليد بقية الـ 50 منتج تلقائياً للتوضيح
+        const additionalImages = [
+            "https://images.unsplash.com/photo-1546069901-ba9599a7e63c",
+            "https://images.unsplash.com/photo-1567620832903-9fc6debc209f",
+            "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38",
+            "https://images.unsplash.com/photo-1555939594-58d7cb561ad1",
+            "https://images.unsplash.com/photo-1544025162-d76694265947",
+            "https://images.unsplash.com/photo-1512621776951-a57141f2eefd"
+        ];
+
+        for(let i=30; i<70; i++) {
+            products.push({
+                id: i,
+                cat: (i % 7) + 1,
+                name: {ku: "خوارنا نایاب " + i, ar: "وجبة مميزة " + i},
+                price: 3000 + (i * 200),
+                img: additionalImages[i % additionalImages.length] + "?w=600",
+                desc: {ku: "باشترین تام دگەل فاست", ar: "أفضل المذاقات مع مطعم فاست"}
+            });
+        }
+
+        function renderCats() {
+            const nav = document.getElementById('catNav');
+            nav.innerHTML = ui[lang].cats.map((c, i) => `
+                <div class="cat-item ${i===0?'active':''}" onclick="filterCat(${i}, this)">${c}</div>
+            `).join('');
+        }
+
+        function renderMenu(data) {
+            const grid = document.getElementById('menuGrid');
+            grid.innerHTML = data.map(p => `
+                <div class="food-card" onclick="openModal(${p.id})">
+                    <div class="image-box">
+                        <img src="${p.img}" loading="lazy">
+                        <div class="price-badge">${p.price.toLocaleString()} ${ui[lang].currency}</div>
+                    </div>
+                    <div class="content-box">
+                        <div class="food-name">${p.name[lang]}</div>
+                        <div class="food-desc">${p.desc[lang]}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterCat(id, el) {
+            document.querySelectorAll('.cat-item').forEach(c => c.classList.remove('active'));
+            el.classList.add('active');
+            const filtered = id === 0 ? products : products.filter(p => p.cat === id);
+            renderMenu(filtered);
+        }
+
+        function searchFood() {
+            const term = document.getElementById('searchInput').value.toLowerCase();
+            const filtered = products.filter(p => p.name[lang].toLowerCase().includes(term));
+            renderMenu(filtered);
+        }
+
+        function toggleLanguage() {
+            lang = lang === 'ku' ? 'ar' : 'ku';
+            document.documentElement.lang = lang;
+            document.getElementById('langLabel').innerText = lang === 'ku' ? 'العربية' : 'بادینی';
+            document.getElementById('welcomeText').innerText = ui[lang].welcome;
+            document.getElementById('searchInput').placeholder = ui[lang].search;
+            renderCats();
+            renderMenu(products);
+        }
+
+        function openModal(id) {
+            const p = products.find(x => x.id === id);
+            document.getElementById('modalImg').src = p.img;
+            document.getElementById('modalTitle').innerText = p.name[lang];
+            document.getElementById('modalDesc').innerText = p.desc[lang];
+            document.getElementById('modalPrice').innerText = p.price.toLocaleString() + " " + ui[lang].currency;
+            document.getElementById('detailsModal').classList.add('active');
+        }
+
+        function closeModal(e) {
+            if(!e || e.target.id === 'detailsModal') {
+                document.getElementById('detailsModal').classList.remove('active');
+            }
+        }
+
+        window.onload = () => {
+            renderCats();
+            renderMenu(products);
+        };
+    </script>
+</body>
+</html>
